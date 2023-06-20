@@ -1,0 +1,28 @@
+# STSGG environment, pinned to 2022/2023 releases.
+#
+# Python 3.8 + CUDA 11.3. PyTorch 1.10.x is the newest release that still ships the THC
+# headers needed by the Faster R-CNN CUDA extension (fasterRCNN/lib/model/csrc); 1.11+ removed them.
+#
+#   conda create -n stsgg python=3.8 -y && conda activate stsgg
+#   pip install torch==1.10.2+cu113 torchvision==0.11.3+cu113 -f https://download.pytorch.org/whl/cu113/torch_stable.html
+#   pip install -r requirements_stsgg.txt
+#
+torch==1.10.2            # Jan 2022
+torchvision==0.11.3      # Jan 2022
+numpy==1.22.4            # May 2022
+scipy==1.8.1             # May 2022
+pandas==1.4.4            # Aug 2022
+opencv-python==4.6.0.66  # Jun 2022
+imageio==2.22.4          # Nov 2022
+h5py==3.7.0              # May 2022
+cython==0.29.32          # Jul 2022
+cffi==1.15.1             # Jun 2022
+easydict==1.10           # Sep 2022
+pyyaml==6.0              # Oct 2021 (current until Jul 2023)
+dill==0.3.6              # Oct 2022
+tqdm==4.64.1             # Sep 2022
+six==1.16.0              # May 2021 (current through 2023)
+msgpack==1.0.4           # Jun 2022
+matplotlib==3.5.3        # Aug 2022
+setuptools==59.5.0       # torch 1.10 needs setuptools < 60 for its cpp_extension / distutils shim
+# BlazePose skeleton extraction runs in a separate environment: see requirements_blazepose.txt
