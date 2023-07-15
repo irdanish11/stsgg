@@ -1,6 +1,6 @@
 """
 STSGG: Spatio-Temporal Scene Graph Generation with a two-stream (skeleton + object detection)
-backbone and a modified STTran head.  Reconstruction of the model described in Chapter 3 of
+backbone and a modified STTran head.  Implements the model described in Chapter 3 of
 the thesis (Fig. 3.1, 3.4, 3.5).
 
 Two-stream backbone (Fig. 3.4)

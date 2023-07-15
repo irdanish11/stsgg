@@ -1,14 +1,13 @@
 # Environment for tools/extract_skeletons.py -backend blazepose (offline pre-processing only).
 #
-# MediaPipe has removed every release older than 0.10.15 (Aug 2024) from PyPI, so a 2022/2023
-# version can no longer be installed. 0.10.15 is the oldest available one that still provides the
-# legacy mp.solutions.pose API used here (BlazePose, 33 landmarks). It needs Python >= 3.9, so it
-# lives in its own environment; the output pickle is then used by the Python 3.8 training env.
+# mediapipe 0.10.15 provides the mp.solutions.pose API used here (BlazePose, 33 landmarks).
+# It needs Python >= 3.9, so it lives in its own environment; the output pickle is then used by
+# the Python 3.8 training environment.
 #
 #   conda create -n stsgg-pose python=3.9 -y && conda activate stsgg-pose
 #   pip install -r requirements_blazepose.txt
 #
-mediapipe==0.10.15       # oldest release still on PyPI
-numpy==1.24.4            # Jun 2023 (mediapipe 0.10.15 needs numpy < 2)
-opencv-python==4.6.0.66  # Jun 2022
+mediapipe==0.10.15       # mp.solutions.pose (BlazePose)
+numpy==1.24.4            # mediapipe 0.10.15 needs numpy < 2
+opencv-python==4.6.0.66
 torch==1.10.2            # only imported for the joint counts in lib/stgcn; CPU build is enough

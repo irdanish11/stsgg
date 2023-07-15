@@ -1,5 +1,5 @@
 """
-Compare re-run results (json files written by test_stsgg.py -results_json) with the numbers
+Compare evaluation results (json files written by test_stsgg.py -results_json) with the numbers
 reported in the thesis (Tables 6.1, 6.2, 6.3).
 
     python tools/compare_with_thesis.py results/*.json
@@ -32,7 +32,7 @@ THESIS = {
 
 def main(paths):
     print('{:<10} {:<7} {:<6} {:>5}  {:>8} {:>8} {:>7}   {:>8}'.format(
-        'layout', 'mode', 'constr', 'K', 'rerun', 'thesis', 'diff', 'STTran'))
+        'layout', 'mode', 'constr', 'K', 'result', 'thesis', 'diff', 'STTran'))
     for path in paths:
         with open(path) as f:
             res = json.load(f)
